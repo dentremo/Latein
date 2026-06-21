@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latein 5 — Lektion 18 &amp; 19 Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#1a1612;
+  --bg-panel:#241f1a;
+  --bg-card:#2c2620;
+  --gold:#c9a24b;
+  --gold-bright:#e3c272;
+  --gold-dim:#8a7142;
+  --cream:#f1e9d8;
+  --cream-dim:#cfc4a8;
+  --green:#7fae6b;
+  --green-bg:#28321f;
+  --red:#c66b5c;
+  --red-bg:#3a2620;
+  --amber:#d9b65a;
+  --amber-bg:#3a3120;
+  --border:#46392640;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background: radial-gradient(circle at 20% 0%, #2a2218 0%, var(--bg-deep) 55%);
+  color:var(--cream);
+  font-family:'Source Serif 4', Georgia, serif;
+  min-height:100vh;
+  padding:24px 16px 60px;
+}
+.appwrap{max-width:880px;margin:0 auto;}
+header.app-header{
+  text-align:center;
+  margin-bottom:22px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--gold-dim);
+}
+header.app-header h1{
+  font-family:'Cinzel',serif;
+  font-weight:700;
+  letter-spacing:1px;
+  font-size:1.9rem;
+  color:var(--gold-bright);
+  margin:0 0 6px;
+  text-shadow:0 0 18px rgba(201,162,75,0.25);
+}
+header.app-header p{
+  color:var(--cream-dim);
+  font-style:italic;
+  margin:0;
+  font-size:1rem;
+}
+
+nav.tabnav{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+  margin-bottom:24px;
+}
+.tabbtn{
+  font-family:'Cinzel',serif;
+  font-size:0.78rem;
+  letter-spacing:0.5px;
+  background:var(--bg-panel);
+  color:var(--cream-dim);
+  border:1px solid var(--gold-dim);
+  border-radius:999px;
+  padding:9px 16px;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.tabbtn:hover{ color:var(--gold-bright); border-color:var(--gold); }
+.tabbtn.active{
+  background:linear-gradient(135deg, var(--gold-dim), var(--gold));
+  color:#1a1612;
+  border-color:var(--gold-bright);
+  font-weight:600;
+}
+
+.tabpanel{ display:none; animation:fadein .25s ease; }
+.tabpanel.active{ display:block; }
+@keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
+
+.section-intro{
+  background:var(--bg-panel);
+  border:1px solid var(--border);
+  border-left:3px solid var(--gold);
+  border-radius:var(--radius);
+  padding:16px 18px;
+  margin-bottom:20px;
+  font-size:0.95rem;
+  color:var(--cream-dim);
+}
+.section-intro h2{
+  font-family:'Cinzel',serif;
+  color:var(--gold-bright);
+  font-size:1.15rem;
+  margin:0 0 8px;
+}
+.section-intro b, .section-intro strong{ color:var(--gold-bright); }
+.ref-table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:0.88rem; }
+.ref-table th, .ref-table td{ border:1px solid var(--border); padding:5px 8px; text-align:center; }
+.ref-table th{ background:#352c20; color:var(--gold-bright); font-family:'Cinzel',serif; font-weight:600; font-size:0.78rem; }
+.ref-grid{ display:grid; grid-template-columns:1fr; gap:14px; margin-top:10px; }
+@media(min-width:680px){ .ref-grid{ grid-template-columns:1fr 1fr 1fr; } }
+.ref-block h4{ font-family:'Cinzel',serif; color:var(--gold); font-size:0.85rem; margin:0 0 6px; }
+
+.controlsrow{
+  display:flex; flex-wrap:wrap; gap:14px; align-items:center;
+  background:var(--bg-panel); border:1px solid var(--border);
+  border-radius:var(--radius); padding:12px 16px; margin-bottom:18px;
+}
+.controlsrow label{ font-size:0.85rem; color:var(--cream-dim); margin-right:6px; }
+.controlsrow select{
+  background:var(--bg-card); color:var(--cream); border:1px solid var(--gold-dim);
+  border-radius:8px; padding:6px 10px; font-family:'Source Serif 4',serif; font-size:0.9rem;
+}
+
+.progress-slot{ margin-bottom:14px; }
+.progresswrap{ font-size:0.8rem; color:var(--cream-dim); }
+.progresslabel{ margin-bottom:5px; font-family:'Cinzel',serif; letter-spacing:0.5px; font-size:0.72rem; color:var(--gold); }
+.progressbar{ background:#3a3024; border-radius:999px; height:7px; overflow:hidden; }
+.progressfill{ background:linear-gradient(90deg, var(--gold-dim), var(--gold-bright)); height:100%; transition:width .3s ease; }
+
+.qcard{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:22px 22px 20px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+}
+.qprompt{ font-size:1.08rem; line-height:1.55; margin-bottom:16px; color:var(--cream); }
+.qprompt .base{ color:var(--gold-bright); font-style:italic; }
+.latsent{ font-family:'Source Serif 4',serif; font-style:italic; font-size:1.12rem; color:var(--gold-bright); margin-bottom:8px; }
+.desent{ font-size:1.05rem; color:var(--cream); margin-bottom:6px; }
+
+.inputrow{ margin-bottom:14px; }
+input.answer-input, input.table-input{
+  width:100%;
+  background:#1f1b16;
+  border:1.5px solid var(--gold-dim);
+  border-radius:8px;
+  color:var(--cream);
+  padding:10px 12px;
+  font-size:1rem;
+  font-family:'Source Serif 4',serif;
+}
+input.answer-input:focus, input.table-input:focus{ outline:none; border-color:var(--gold-bright); box-shadow:0 0 0 3px rgba(201,162,75,0.15); }
+input.table-input{ text-align:center; padding:7px 6px; font-size:0.92rem; }
+
+.qcontrols{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+.btn{
+  font-family:'Cinzel',serif;
+  font-size:0.78rem;
+  letter-spacing:0.4px;
+  border-radius:999px;
+  padding:9px 18px;
+  cursor:pointer;
+  border:1px solid transparent;
+  transition:transform .12s ease, opacity .15s ease;
+}
+.btn:active{ transform:scale(0.97); }
+.btn-primary{ background:linear-gradient(135deg, var(--gold-dim), var(--gold-bright)); color:#1a1612; font-weight:600; }
+.btn-primary:hover{ opacity:0.92; }
+.btn-secondary{ background:transparent; color:var(--cream-dim); border-color:var(--gold-dim); }
+.btn-secondary:hover{ color:var(--gold-bright); border-color:var(--gold); }
+
+.optwrap{ display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+.opt-btn{
+  background:#1f1b16; color:var(--cream); border:1.5px solid var(--gold-dim);
+  border-radius:10px; padding:11px 14px; text-align:left; font-size:0.98rem;
+  font-family:'Source Serif 4',serif; cursor:pointer; transition:all .15s ease;
+}
+.opt-btn:hover:not(:disabled){ border-color:var(--gold-bright); background:#272019; }
+.opt-btn:disabled{ cursor:default; }
+.opt-correct{ background:var(--green-bg) !important; border-color:var(--green) !important; color:#d9ecd0 !important; }
+.opt-wrong{ background:var(--red-bg) !important; border-color:var(--red) !important; color:#f0d2cc !important; }
+
+.qfeedback{ font-size:0.95rem; margin-bottom:6px; border-radius:10px; }
+.qfeedback:empty{ margin:0; }
+.fb-correct{ background:var(--green-bg); color:#cfe6c4; border:1px solid var(--green); padding:11px 14px; }
+.fb-almost{ background:var(--amber-bg); color:#f0dcab; border:1px solid var(--amber); padding:11px 14px; }
+.fb-wrong{ background:var(--red-bg); color:#f0d2cc; border:1px solid var(--red); padding:11px 14px; }
+.fb-shown{ background:#2c2a3a; color:var(--cream); border:1px solid var(--gold-dim); padding:11px 14px; }
+.fb-info{ background:#2c2a3a; color:var(--cream); border:1px solid var(--gold-dim); padding:11px 14px; }
+.qfeedback .note{ margin-top:8px; font-size:0.88rem; color:var(--cream-dim); }
+.hintbox{ margin-top:8px; background:#2c2a3a; border:1px dashed var(--gold-dim); border-radius:8px; padding:9px 12px; font-size:0.88rem; color:var(--cream-dim); }
+
+.summarycard{
+  text-align:center; background:var(--bg-card); border:1px solid var(--gold-dim);
+  border-radius:var(--radius); padding:28px 20px;
+}
+.summarycard h3{ font-family:'Cinzel',serif; color:var(--gold-bright); margin-top:0; }
+.summarystats{ display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin:18px 0; }
+.stat{ display:flex; flex-direction:column; align-items:center; }
+.statnum{ font-family:'Cinzel',serif; font-size:1.8rem; color:var(--gold-bright); }
+.statlabel{ font-size:0.75rem; color:var(--cream-dim); }
+.summarymsg{ font-style:italic; color:var(--cream-dim); margin-bottom:18px; }
+
+.flash-front{ font-family:'Cinzel',serif; font-size:1.4rem; color:var(--gold-bright); text-align:center; margin-bottom:6px; line-height:1.4; }
+.flash-instr{ text-align:center; color:var(--cream-dim); font-size:0.88rem; font-style:italic; margin-bottom:14px; }
+
+.tablecard{
+  background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+  padding:18px; margin-bottom:18px;
+}
+.tablecard h4{ font-family:'Cinzel',serif; color:var(--gold-bright); font-size:0.95rem; margin:0 0 10px; }
+table.decltable{ width:100%; border-collapse:collapse; margin-bottom:12px; }
+table.decltable th{ font-family:'Cinzel',serif; font-size:0.75rem; color:var(--gold); padding:5px; }
+table.decltable td{ padding:4px; }
+table.decltable th:first-child{ width:50px; text-align:left; padding-left:4px; color:var(--cream-dim); }
+.cell-correct{ border-color:var(--green) !important; background:#23291f !important; }
+.cell-almost{ border-color:var(--amber) !important; background:#2f2a1c !important; }
+.cell-wrong{ border-color:var(--red) !important; background:#2f2120 !important; }
+.cell-shown{ border-color:var(--gold) !important; background:#2c2a1f !important; color:var(--gold-bright) !important; }
+
+.section-footer{ display:flex; justify-content:center; margin-top:18px; }
+
+footer.app-footer{
+  text-align:center; margin-top:36px; color:var(--gold-dim); font-size:0.78rem; font-style:italic;
+}
+</style>
+</head>
+<body>
+<div class="appwrap">
+
+  <header class="app-header">
+    <h1>Latein 5 — Lektion 18 &amp; 19</h1>
+    <p>Vokabeln · Adjektiv-Endungen · Infinitiv Perfekt · AcI &amp; Zeitverhältnis</p>
+  </header>
+
+  <nav class="tabnav">
+    <button class="tabbtn active" id="tabbtn-flash" data-tab="flash">📇 Vokabel-Karten</button>
+    <button class="tabbtn" id="tabbtn-adj" data-tab="adj">🏛️ Adjektiv-Endungen</button>
+    <button class="tabbtn" id="tabbtn-mc" data-tab="mc">⚡ Inf. Perfekt — Quiz</button>
+    <button class="tabbtn" id="tabbtn-trans" data-tab="trans">📜 Inf. Perfekt — Übersetzen</button>
+    <button class="tabbtn" id="tabbtn-aci" data-tab="aci">⏳ AcI &amp; Zeitverhältnis</button>
+  </nav>
+
+  <!-- ============ TAB 1: FLASHCARDS ============ -->
+  <section class="tabpanel active" id="sec-flash">
+    <div class="section-intro">
+      <h2>Vokabel-Karten Lektion 18 &amp; 19</h2>
+      Tippe die Übersetzung ein. Bei kleinen Tippfehlern zählt die Antwort trotzdem als richtig — du wirst aber auf den Fehler hingewiesen. Bei einer falschen Antwort kannst du es noch einmal versuchen, dir einen Tipp holen oder die Lösung anzeigen lassen.
+    </div>
+    <div class="controlsrow">
+      <div>
+        <label for="flash-direction">Richtung:</label>
+        <select id="flash-direction">
+          <option value="la-de">Latein → Deutsch</option>
+          <option value="de-la">Deutsch → Latein</option>
+        </select>
+      </div>
+      <div>
+        <label for="flash-lekt">Lektion:</label>
+        <select id="flash-lekt">
+          <option value="all">L18 + L19</option>
+          <option value="18">nur L18</option>
+          <option value="19">nur L19</option>
+        </select>
+      </div>
+    </div>
+    <div class="progress-slot"></div>
+    <div class="question-slot"></div>
+  </section>
+
+  <!-- ============ TAB 2: ADJEKTIV-ENDUNGEN ============ -->
+  <section class="tabpanel" id="sec-adj">
+    <div class="section-intro">
+      <h2>Adjektive der konsonantischen Deklination: ein-, zwei- und dreiendig</h2>
+      <div class="ref-grid">
+        <div class="ref-block">
+          <h4>Einendig — ingēns, ingentis</h4>
+          <table class="ref-table">
+            <tr><th></th><th>m/f</th><th>n</th></tr>
+            <tr><td>Nom.</td><td>ingēns</td><td>ingēns</td></tr>
+            <tr><td>Gen.</td><td>ingentis</td><td>ingentis</td></tr>
+            <tr><td>Akk.</td><td>ingentem</td><td>ingēns</td></tr>
+          </table>
+        </div>
+        <div class="ref-block">
+          <h4>Zweiendig — omnis, omne</h4>
+          <table class="ref-table">
+            <tr><th></th><th>m/f</th><th>n</th></tr>
+            <tr><td>Nom.</td><td>omnis</td><td>omne</td></tr>
+            <tr><td>Gen.</td><td>omnis</td><td>omnis</td></tr>
+            <tr><td>Akk.</td><td>omnem</td><td>omne</td></tr>
+          </table>
+        </div>
+        <div class="ref-block">
+          <h4>Dreiendig — celer, celeris, celere</h4>
+          <table class="ref-table">
+            <tr><th></th><th>m</th><th>f</th><th>n</th></tr>
+            <tr><td>Nom.</td><td>celer</td><td>celeris</td><td>celere</td></tr>
+            <tr><td>Gen.</td><td>celeris</td><td>celeris</td><td>celeris</td></tr>
+            <tr><td>Akk.</td><td>celerem</td><td>celerem</td><td>celere</td></tr>
+          </table>
+        </div>
+      </div>
+      Bestimme zuerst Kasus, Numerus und Genus des Bezugsworts (KNG-Kongruenz) — dann ergänze die richtige Form des Adjektivs.
+    </div>
+    <div id="adj-sentences">
+      <div class="progress-slot"></div>
+      <div class="question-slot"></div>
+    </div>
+    <div class="section-footer"><button class="btn btn-secondary" id="adj-restart">↻ Sätze neu mischen</button></div>
+
+    <div class="section-intro" style="margin-top:28px;">
+      <h2>Tabellen ergänzen</h2>
+      Fülle die fehlenden Formen aus. Du kannst die Makrons (Längenstriche) weglassen.
+    </div>
+    <div id="adj-tables"></div>
+  </section>
+
+  <!-- ============ TAB 3: INFINITIV PERFEKT MC ============ -->
+  <section class="tabpanel" id="sec-mc">
+    <div class="section-intro">
+      <h2>Infinitiv Perfekt — Multiple Choice</h2>
+      Regel: <b>Infinitiv Perfekt = Perfektstamm + -isse</b> (z. B. vocāv- + -isse = vocāvisse). Wähle die richtige Form.
+    </div>
+    <div id="infperf-mc">
+      <div class="progress-slot"></div>
+      <div class="question-slot"></div>
+    </div>
+    <div class="section-footer"><button class="btn btn-secondary" id="infperf-mc-restart">↻ Quiz neu mischen</button></div>
+  </section>
+
+  <!-- ============ TAB 4: INFINITIV PERFEKT ÜBERSETZEN ============ -->
+  <section class="tabpanel" id="sec-trans">
+    <div class="section-intro">
+      <h2>Infinitiv Perfekt — Übersetzen</h2>
+      Der Infinitiv Perfekt zeigt <b>Vorzeitigkeit</b> im AcI an. Übersetze die lateinischen Sätze meist ins Deutsche (achte auf das richtige Tempus im dass-Satz!) — bei einigen Sätzen ergänzt du nur die fehlende lateinische Form.
+    </div>
+    <div id="infperf-trans">
+      <div class="progress-slot"></div>
+      <div class="question-slot"></div>
+    </div>
+    <div class="section-footer"><button class="btn btn-secondary" id="infperf-trans-restart">↻ Übungen neu mischen</button></div>
+  </section>
+
+  <!-- ============ TAB 5: ACI & ZEITVERHÄLTNIS ============ -->
+  <section class="tabpanel" id="sec-aci">
+    <div class="section-intro">
+      <h2>Zeitverhältnis im AcI &amp; Akkusativ der zeitlichen Ausdehnung</h2>
+      <table class="ref-table">
+        <tr><th>Hauptsatz</th><th>Infinitiv</th><th>Zeitverhältnis</th><th>dass-Satz (Deutsch)</th></tr>
+        <tr><td>Präsens</td><td>Präsens</td><td>gleichzeitig</td><td>Präsens</td></tr>
+        <tr><td>Präsens</td><td>Perfekt</td><td>vorzeitig</td><td>Perfekt</td></tr>
+        <tr><td>Vergangenheit</td><td>Präsens</td><td>gleichzeitig</td><td>Präteritum</td></tr>
+        <tr><td>Vergangenheit</td><td>Perfekt</td><td>vorzeitig</td><td>Plusquamperfekt</td></tr>
+      </table>
+      Außerdem: Der <b>Akkusativ der zeitlichen Ausdehnung</b> beschreibt eine Zeitdauer und beantwortet die Frage „Wie lange?“ (z. B. <i>multās hōrās</i> — viele Stunden lang).
+    </div>
+    <div id="aci-section">
+      <div class="progress-slot"></div>
+      <div class="question-slot"></div>
+    </div>
+    <div class="section-footer"><button class="btn btn-secondary" id="aci-restart">↻ Übungen neu mischen</button></div>
+  </section>
+
+  <footer class="app-footer">Latein 5 · Lektion 18 &amp; 19 · viel Erfolg, Emma! ✦</footer>
+</div>
+
+<script>
+/* =======================================================
+   LATEIN 5 – LEKTION 18 & 19 TRAINER
+   Datenmodell + Engine
+   ======================================================= */
+
+/* ---------- Helpers ---------- */
+function normalize(s){
+  if(s===undefined||s===null) return '';
+  return s.toString().toLowerCase()
+    .replace(/[āàáâ]/g,'a').replace(/[ēèéê]/g,'e').replace(/[īìíî]/g,'i')
+    .replace(/[ōòóô]/g,'o').replace(/[ūùúû]/g,'u')
+    .replace(/[^\p{L}\p{N}\s]/gu,'')
+    .replace(/\s+/g,' ').trim();
+}
+function levenshtein(a,b){
+  const m=a.length, n=b.length;
+  if(m===0) return n;
+  if(n===0) return m;
+  const d=[];
+  for(let i=0;i<=m;i++){ d[i]=[i]; }
+  for(let j=0;j<=n;j++){ d[0][j]=j; }
+  for(let i=1;i<=m;i++){
+    for(let j=1;j<=n;j++){
+      const cost = a[i-1]===b[j-1] ? 0 : 1;
+      d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+cost);
+    }
+  }
+  return d[m][n];
+}
+function checkAnswer(input, acceptedList){
+  const norm = normalize(input);
+  if(norm===''){ return {status:'empty'}; }
+  let bestSim = -1, bestMatch = acceptedList[0];
+  for(const acc of acceptedList){
+    const an = normalize(acc);
+    if(norm===an){ return {status:'correct', matched:acc, sim:1}; }
+    const dist = levenshtein(norm,an);
+    const len = Math.max(norm.length, an.length, 1);
+    const sim = 1-dist/len;
+    if(sim>bestSim){ bestSim=sim; bestMatch=acc; }
+  }
+  const matchLen = normalize(bestMatch).length;
+  let almostThreshold;
+  if(matchLen<=5) almostThreshold=0.74;
+  else if(matchLen<=12) almostThreshold=0.80;
+  else almostThreshold=0.85;
+  if(bestSim>=almostThreshold){ return {status:'almost', matched:bestMatch, sim:bestSim}; }
+  return {status:'wrong', matched:bestMatch, sim:bestSim};
+}
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function esc(s){
+  return (s||'').toString()
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* =========================================================
+   VOKABELN  LEKTION 18 & 19
+   ========================================================= */
+const VOCAB = [
+{lekt:18, la:"agere, agō, ēgī", de:"tun; handeln; treiben", laAcc:["agere","ago"], deAcc:["tun","handeln","treiben","verhandeln"]},
+{lekt:18, la:"fugere, fugiō, fūgī (m. Akk.)", de:"fliehen (vor); meiden", laAcc:["fugere","fugio"], deAcc:["fliehen","fliehen vor","meiden"]},
+{lekt:18, la:"effugere, effugiō, effūgī (m. Akk.)", de:"(jemandem) entkommen", laAcc:["effugere","effugio"], deAcc:["entkommen","jemandem entkommen"]},
+{lekt:18, la:"relinquere, relinquō, relīquī", de:"verlassen; zurücklassen", laAcc:["relinquere","relinquo"], deAcc:["verlassen","zurücklassen"]},
+{lekt:18, la:"resistere, resistō, restitī", de:"sich widersetzen; Widerstand leisten", laAcc:["resistere","resisto"], deAcc:["sich widersetzen","widerstand leisten"]},
+{lekt:18, la:"stāre, stō, stetī", de:"stehen; dastehen", laAcc:["stare","sto"], deAcc:["stehen","dastehen"]},
+{lekt:18, la:"suscipere, suscipiō, suscēpī", de:"aufnehmen; auf sich nehmen; unternehmen", laAcc:["suscipere","suscipio"], deAcc:["aufnehmen","auf sich nehmen","unternehmen"]},
+{lekt:18, la:"necāre, necō, necāvī", de:"töten", laAcc:["necare","neco"], deAcc:["töten"]},
+{lekt:18, la:"umerus, -ī m", de:"die Schulter", laAcc:["umerus"], deAcc:["die schulter","schulter"]},
+{lekt:18, la:"socius, -ī m", de:"der Gefährte; der Kamerad; der Bundesgenosse", laAcc:["socius"], deAcc:["der gefährte","gefährte","kamerad","bundesgenosse"]},
+{lekt:18, la:"contrā (m. Akk.)", de:"gegen", laAcc:["contra"], deAcc:["gegen"]},
+{lekt:18, la:"nōnnūllī, -ae, -a", de:"einige; manche", laAcc:["nonnulli"], deAcc:["einige","manche"]},
+{lekt:18, la:"cōnstat, cōnstitit", de:"es steht fest; es ist bekannt", laAcc:["constat"], deAcc:["es steht fest","es ist bekannt"]},
+{lekt:18, la:"poēta, -ae m", de:"der Dichter", laAcc:["poeta"], deAcc:["der dichter","dichter"]},
+{lekt:18, la:"impōnere, impōnō, imposuī", de:"hineinstellen; auferlegen; aufbürden", laAcc:["imponere","impono"], deAcc:["hineinstellen","auferlegen","aufbürden"]},
+{lekt:18, la:"pōnere, pōnō, posuī", de:"setzen; stellen; legen", laAcc:["ponere","pono"], deAcc:["setzen","stellen","legen"]},
+{lekt:18, la:"paucī, -ae, -a", de:"wenige", laAcc:["pauci"], deAcc:["wenige"]},
+{lekt:18, la:"hōra, -ae f", de:"die Stunde", laAcc:["hora"], deAcc:["die stunde","stunde"]},
+{lekt:18, la:"saeculum, -ī n", de:"das Jahrhundert; das Zeitalter", laAcc:["saeculum"], deAcc:["das jahrhundert","jahrhundert","zeitalter"]},
+{lekt:18, la:"procul", de:"fern; in die Ferne; aus der Ferne", laAcc:["procul"], deAcc:["fern","in die ferne","aus der ferne"]},
+{lekt:18, la:"custōdīre, custōdiō, custōdīvī", de:"bewachen; behüten", laAcc:["custodire","custodio"], deAcc:["bewachen","behüten"]},
+{lekt:18, la:"interea", de:"inzwischen", laAcc:["interea"], deAcc:["inzwischen"]},
+{lekt:18, la:"profectō", de:"tatsächlich; in der Tat", laAcc:["profecto"], deAcc:["tatsächlich","in der tat"]},
+{lekt:19, la:"āmittere, āmittō, āmīsī", de:"verlieren", laAcc:["amittere","amitto"], deAcc:["verlieren"]},
+{lekt:19, la:"convenīre, conveniō, convēnī", de:"zusammenkommen; treffen; passen", laAcc:["convenire","convenio"], deAcc:["zusammenkommen","treffen","passen"]},
+{lekt:19, la:"convincere, convincō, convīcī", de:"überführen", laAcc:["convincere","convinco"], deAcc:["überführen"]},
+{lekt:19, la:"pōscere, pōscō, popōscī", de:"fordern", laAcc:["poscere","posco"], deAcc:["fordern"]},
+{lekt:19, la:"augēre, augeō, auxī", de:"vermehren; vergrößern", laAcc:["augere","augeo"], deAcc:["vermehren","vergrößern"]},
+{lekt:19, la:"leō, leōnis m", de:"der Löwe", laAcc:["leo"], deAcc:["der löwe","löwe"]},
+{lekt:19, la:"annus, -ī m", de:"das Jahr", laAcc:["annus"], deAcc:["das jahr","jahr"]},
+{lekt:19, la:"glōria, -ae f", de:"der Ruhm; die Ehre", laAcc:["gloria"], deAcc:["der ruhm","ruhm","die ehre","ehre"]},
+{lekt:19, la:"ingēns; Gen. ingentis", de:"riesig; gewaltig", laAcc:["ingens"], deAcc:["riesig","gewaltig"]},
+{lekt:19, la:"celer, celeris, celere", de:"schnell", laAcc:["celer"], deAcc:["schnell"]},
+{lekt:19, la:"mortālis, mortāle", de:"sterblich", laAcc:["mortalis"], deAcc:["sterblich"]},
+{lekt:19, la:"ācer, ācris, ācre", de:"scharf; heftig; wild", laAcc:["acer"], deAcc:["scharf","heftig","wild"]},
+{lekt:19, la:"omnis, omne", de:"jeder; all; ganz", laAcc:["omnis"], deAcc:["jeder","all","ganz"]},
+{lekt:19, la:"incrēdibilis, incrēdibile", de:"unglaublich", laAcc:["incredibilis"], deAcc:["unglaublich"]},
+{lekt:19, la:"mēns, mentis f", de:"der Geist; der Verstand", laAcc:["mens"], deAcc:["der geist","geist","der verstand","verstand"]},
+{lekt:19, la:"quidem", de:"zwar; freilich", laAcc:["quidem"], deAcc:["zwar","freilich"]},
+{lekt:19, la:"nūllus, -a, -um", de:"kein", laAcc:["nullus"], deAcc:["kein","keine","keiner"]},
+{lekt:19, la:"immō", de:"im Gegenteil; ja sogar", laAcc:["immo"], deAcc:["im gegenteil","ja sogar"]},
+{lekt:19, la:"tollere, tollō, sustulī", de:"hochheben; aufheben; beseitigen", laAcc:["tollere","tollo"], deAcc:["hochheben","aufheben","beseitigen","wegnehmen"]},
+{lekt:19, la:"dēmittere, dēmittō, dēmīsī", de:"hinabschicken; sinken lassen", laAcc:["demittere","demitto"], deAcc:["hinabschicken","sinken lassen"]},
+{lekt:19, la:"lūx, lūcis f", de:"das Licht", laAcc:["lux"], deAcc:["das licht","licht"]},
+{lekt:19, la:"caput, capitis n", de:"der Kopf; das Haupt; die Hauptstadt", laAcc:["caput"], deAcc:["der kopf","kopf","das haupt","haupt","die hauptstadt","hauptstadt"]}
+];
+
+/* =========================================================
+   ADJEKTIV-ENDUNGEN  (einendig / zweiendig / dreiendig)
+   ========================================================= */
+const ADJ_SENTENCES = [
+{ prompt:"Leōnēs &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(ingēns)</span> per viam currunt.",
+  accepted:["ingentes","ingentēs"], hint:"leōnēs = Nom. Pl. m (einendig: -ēs für Nom./Akk. Pl. m/f)",
+  note:"Lösung: <b>ingentēs</b> – „Die riesigen Löwen rennen durch die Straße.“"},
+{ prompt:"Mulier glōriam &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(ingēns)</span> habet.",
+  accepted:["ingentem"], hint:"glōriam = Akk. Sg. f (einendig: -em im Akk. Sg. m/f)",
+  note:"Lösung: <b>ingentem</b> – „Die Frau hat gewaltigen Ruhm.“"},
+{ prompt:"Hominēs &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(mortālis)</span> sunt.",
+  accepted:["mortales","mortālēs"], hint:"hominēs = Nom. Pl. m (zweiendig wie omnis: -ēs im Nom. Pl. m/f)",
+  note:"Lösung: <b>mortālēs</b> – „Alle Menschen sind sterblich.“"},
+{ prompt:"Rēx urbem &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(omnis)</span> videt.",
+  accepted:["omnem"], hint:"urbem = Akk. Sg. f (zweiendig: -em im Akk. Sg. m/f)",
+  note:"Lösung: <b>omnem</b> – „Der König sieht die ganze Stadt.“"},
+{ prompt:"Servī &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(celer)</span> ad urbem accēdunt.",
+  accepted:["celeres","celerēs"], hint:"servī = Nom. Pl. m (dreiendig: -ēs im Nom. Pl. m/f)",
+  note:"Lösung: <b>celerēs</b> – „Die schnellen Sklaven nähern sich der Stadt.“"},
+{ prompt:"Custōs vōce &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(ācer)</span> clāmat.",
+  accepted:["acri","ācrī"], hint:"vōce = Abl. Sg. f (dreiendig: -ī im Abl. Sg. m/f/n)",
+  note:"Lösung: <b>ācrī</b> – „Der Wächter ruft mit scharfer/heftiger Stimme.“"},
+{ prompt:"Perīcula &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(ingēns)</span> sunt.",
+  accepted:["ingentia"], hint:"perīcula = Nom. Pl. n (einendig: -ia im Nom./Akk. Pl. n)",
+  note:"Lösung: <b>ingentia</b> – „Die Gefahren sind riesig.“"},
+{ prompt:"Glōria Herculis &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(incrēdibilis)</span> est.",
+  accepted:["incredibilis","incrēdibilis"], hint:"glōria = Nom. Sg. f (zweiendig: gleiche Form für m/f im Nom. Sg.)",
+  note:"Lösung: <b>incrēdibilis</b> – „Der Ruhm des Hercules ist unglaublich.“"},
+{ prompt:"Iter &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(celer)</span> est.",
+  accepted:["celere"], hint:"iter = Nom. Sg. n (dreiendig: eigene Form -e im Nom./Akk. Sg. n)",
+  note:"Lösung: <b>celere</b> – „Die Reise ist schnell.“"},
+{ prompt:"Mēns hominis &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(ingēns)</span> clāra est.",
+  accepted:["ingentis"], hint:"hominis = Gen. Sg. m (einendig: -is im Gen. Sg. für alle Genera)",
+  note:"Lösung: <b>ingentis</b> – „Der Verstand des großartigen Menschen ist berühmt.“"}
+];
+
+const ADJ_TABLES = [
+{ title:"Dekliniere <i>ingēns</i> (Plural)",
+  cols:["m/f","n"],
+  rows:[
+    {label:"Nom.", cells:[{a:["ingentes","ingentēs"]},{a:["ingentia"]}]},
+    {label:"Gen.", cells:[{a:["ingentium"]},{a:["ingentium"]}]},
+    {label:"Dat.", cells:[{a:["ingentibus"]},{a:["ingentibus"]}]},
+    {label:"Akk.", cells:[{a:["ingentes","ingentēs"]},{a:["ingentia"]}]},
+    {label:"Abl.", cells:[{a:["ingentibus"]},{a:["ingentibus"]}]}
+  ]},
+{ title:"Dekliniere <i>mortālis, mortāle</i> (Singular)",
+  cols:["m/f","n"],
+  rows:[
+    {label:"Nom.", cells:[{a:["mortalis","mortālis"]},{a:["mortale","mortāle"]}]},
+    {label:"Gen.", cells:[{a:["mortalis","mortālis"]},{a:["mortalis","mortālis"]}]},
+    {label:"Dat.", cells:[{a:["mortali","mortālī"]},{a:["mortali","mortālī"]}]},
+    {label:"Akk.", cells:[{a:["mortalem","mortālem"]},{a:["mortale","mortāle"]}]},
+    {label:"Abl.", cells:[{a:["mortali","mortālī"]},{a:["mortali","mortālī"]}]}
+  ]},
+{ title:"Dekliniere <i>celer, celeris, celere</i> (Singular)",
+  cols:["m","f","n"],
+  rows:[
+    {label:"Nom.", cells:[{a:["celer"]},{a:["celeris"]},{a:["celere"]}]},
+    {label:"Gen.", cells:[{a:["celeris"]},{a:["celeris"]},{a:["celeris"]}]},
+    {label:"Dat.", cells:[{a:["celeri","celerī"]},{a:["celeri","celerī"]},{a:["celeri","celerī"]}]},
+    {label:"Akk.", cells:[{a:["celerem"]},{a:["celerem"]},{a:["celere"]}]},
+    {label:"Abl.", cells:[{a:["celeri","celerī"]},{a:["celeri","celerī"]},{a:["celeri","celerī"]}]}
+  ]}
+];
+
+/* =========================================================
+   INFINITIV PERFEKT — MULTIPLE CHOICE
+   ========================================================= */
+const INFPERF_MC = [
+{ verb:"agere (Perfektstamm: ēg-)", options:["agisse","ēgisse","ēgēre","ēgī"], correct:1,
+  note:"ēgisse = Perfektstamm ēg- + -isse" },
+{ verb:"relinquere (Perfektstamm: relīqu-)", options:["relinquisse","relīctisse","relīquisse","relīquī"], correct:2,
+  note:"relīquisse = Perfektstamm relīqu- + -isse" },
+{ verb:"stāre (Perfektstamm: stet-)", options:["stāvisse","stātisse","stetī","stetisse"], correct:3,
+  note:"stetisse = Perfektstamm stet- + -isse" },
+{ verb:"suscipere (Perfektstamm: suscēp-)", options:["suscipisse","suscēpisse","suscēpī","suscipere"], correct:1,
+  note:"suscēpisse = Perfektstamm suscēp- + -isse" },
+{ verb:"pōnere (Perfektstamm: posu-)", options:["pōnuisse","pōnisse","posuisse","posuī"], correct:2,
+  note:"posuisse = Perfektstamm posu- + -isse" },
+{ verb:"āmittere (Perfektstamm: āmīs-)", options:["āmittisse","āmīsisse","āmīsī","āmississe"], correct:1,
+  note:"āmīsisse = Perfektstamm āmīs- + -isse" },
+{ verb:"convenīre (Perfektstamm: convēn-)", options:["convenīvisse","convēnisse","convēnī","convenisse"], correct:1,
+  note:"convēnisse = Perfektstamm convēn- + -isse" },
+{ verb:"pōscere (Perfektstamm: popōsc-)", options:["pōscisse","posuisse","popōscī","popōscisse"], correct:3,
+  note:"popōscisse = Perfektstamm popōsc- + -isse" },
+{ verb:"augēre (Perfektstamm: aux-)", options:["augēvisse","auxisse","augisse","auxī"], correct:1,
+  note:"auxisse = Perfektstamm aux- + -isse" },
+{ verb:"tollere (Perfektstamm: sustul-)", options:["tollisse","tulisse","sustulī","sustulisse"], correct:3,
+  note:"sustulisse = Perfektstamm sustul- + -isse" },
+{ verb:"dēmittere (Perfektstamm: dēmīs-)", options:["dēmittisse","dēmīsī","dēmīsisse","dēmississe"], correct:2,
+  note:"dēmīsisse = Perfektstamm dēmīs- + -isse" },
+{ verb:"effugere (Perfektstamm: effūg-)", options:["effugisse","effūgī","effūctisse","effūgisse"], correct:3,
+  note:"effūgisse = Perfektstamm effūg- + -isse" }
+];
+
+/* =========================================================
+   INFINITIV PERFEKT — ÜBERSETZEN
+   ========================================================= */
+const INFPERF_LA_DE = [
+{ la:"Mārcus dīcit servōs perīculum effūgisse.",
+  accepted:["marcus sagt dass die sklaven dem gefahr entkommen sind","marcus sagt, dass die sklaven der gefahr entkommen sind","marcus sagt dass die sklaven der gefahr entkommen sind"],
+  hint:"effūgisse = Inf. Perf. (Vorzeitigkeit) → im Deutschen: Perfekt",
+  note:"Lösung: „Marcus sagt, dass die Sklaven der Gefahr entkommen sind.“"},
+{ la:"Scintilla putat Cratīnum gladium suscēpisse.",
+  accepted:["scintilla glaubt dass cratinus das schwert ergriffen hat","scintilla glaubt, dass cratinus das schwert ergriffen hat","scintilla glaubt dass cratinus das schwert an sich genommen hat"],
+  hint:"suscēpisse = Inf. Perf. von suscipere (aufnehmen/ergreifen)",
+  note:"Lösung: „Scintilla glaubt, dass Cratinus das Schwert ergriffen/an sich genommen hat.“"},
+{ la:"Nārrant gladiātōrēs in viā diū stetisse.",
+  accepted:["sie erzählen dass die gladiatoren lange auf der strasse gestanden haben","sie erzählen, dass die gladiatoren lange auf der straße gestanden haben","sie erzählen dass die gladiatoren lange auf der strasse standen"],
+  hint:"stetisse = Inf. Perf. von stāre",
+  note:"Lösung: „Sie erzählen, dass die Gladiatoren lange auf der Straße gestanden haben.“"},
+{ la:"Scīmus leōnem virum necāvisse.",
+  accepted:["wir wissen dass der loewe den mann getoetet hat","wir wissen, dass der löwe den mann getötet hat"],
+  hint:"necāvisse = Inf. Perf. von necāre",
+  note:"Lösung: „Wir wissen, dass der Löwe den Mann getötet hat.“"},
+{ la:"Crēdimus Rōmānōs urbem relīquisse.",
+  accepted:["wir glauben dass die roemer die stadt verlassen haben","wir glauben, dass die römer die stadt verlassen haben"],
+  hint:"relīquisse = Inf. Perf. von relinquere",
+  note:"Lösung: „Wir glauben, dass die Römer die Stadt verlassen haben.“"},
+{ la:"Sciō tē multās hōrās labōrāvisse.",
+  accepted:["ich weiss dass du viele stunden gearbeitet hast","ich weiß, dass du viele stunden gearbeitet hast"],
+  hint:"multās hōrās = Akkusativ der zeitlichen Ausdehnung (Wie lange?)",
+  note:"Lösung: „Ich weiß, dass du viele Stunden (lang) gearbeitet hast.“"},
+{ la:"Negant servōs glōriam āmīsisse.",
+  accepted:["sie leugnen dass die sklaven den ruhm verloren haben","sie leugnen, dass die sklaven den ruhm verloren haben"],
+  hint:"āmīsisse = Inf. Perf. von āmittere",
+  note:"Lösung: „Sie leugnen, dass die Sklaven den Ruhm verloren haben.“"},
+{ la:"Putāmus poētam fābulam composuisse.",
+  accepted:["wir glauben dass der dichter die geschichte verfasst hat","wir glauben, dass der dichter die geschichte verfasst hat","wir glauben dass der dichter die erzaehlung verfasst hat"],
+  hint:"composuisse = Inf. Perf. von compōnere (L13)",
+  note:"Lösung: „Wir glauben, dass der Dichter die Geschichte verfasst hat.“"},
+{ la:"Nōnnūllī dīcunt rēgem multōs annōs urbem tenuisse.",
+  accepted:["einige sagen dass der koenig die stadt viele jahre gehalten hat","einige sagen, dass der könig die stadt viele jahre lang gehalten hat","einige sagen dass der koenig die stadt viele jahre lang gehalten hat"],
+  hint:"multōs annōs = Akkusativ der zeitlichen Ausdehnung; tenuisse = Inf. Perf. von tenēre (L17)",
+  note:"Lösung: „Einige sagen, dass der König die Stadt viele Jahre (lang) gehalten hat.“"},
+{ la:"Scīmus mortālēs glōriam saepe quaesīvisse.",
+  accepted:["wir wissen dass die sterblichen oft nach ruhm gestrebt haben","wir wissen, dass die sterblichen oft ruhm gesucht haben","wir wissen dass die sterblichen oft ruhm gesucht haben"],
+  hint:"quaesīvisse = Inf. Perf. von quaerere (L12)",
+  note:"Lösung: „Wir wissen, dass die Sterblichen oft Ruhm gesucht haben.“"}
+];
+
+const INFPERF_DE_LA = [
+{ prompt:"Custōdēs dīcunt virōs ignem &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(vidēre)</span>.",
+  de:"Die Wächter sagen, dass die Männer das Feuer gesehen haben.",
+  accepted:["vidisse","vīdisse"], hint:"Perfektstamm von vidēre: vīd-",
+  note:"Lösung: <b>vīdisse</b>"},
+{ prompt:"Crēdimus servum &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(effugere)</span>.",
+  de:"Wir glauben, dass der Sklave entkommen ist.",
+  accepted:["effugisse","effūgisse"], hint:"Perfektstamm von effugere: effūg-",
+  note:"Lösung: <b>effūgisse</b>"},
+{ prompt:"Sciunt mulierem multās hōrās &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(labōrāre)</span>.",
+  de:"Sie wissen, dass die Frau viele Stunden gearbeitet hat.",
+  accepted:["laboravisse","labōrāvisse"], hint:"Perfektstamm von labōrāre: labōrāv-",
+  note:"Lösung: <b>labōrāvisse</b>"},
+{ prompt:"Putāmus leōnēs hominem &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(necāre)</span>.",
+  de:"Wir glauben, dass die Löwen den Menschen getötet haben.",
+  accepted:["necavisse","necāvisse"], hint:"Perfektstamm von necāre: necāv-",
+  note:"Lösung: <b>necāvisse</b>"},
+{ prompt:"Dīcimus poētam glōriam &#95;&#95;&#95;&#95;&#95;&#95; <span class='base'>(augēre)</span>.",
+  de:"Wir sagen, dass der Dichter den Ruhm vergrößert hat.",
+  accepted:["auxisse"], hint:"Perfektstamm von augēre: aux-",
+  note:"Lösung: <b>auxisse</b>"}
+];
+
+/* =========================================================
+   ACI & ZEITVERHÄLTNIS  +  AKKUSATIV DER ZEITLICHEN AUSDEHNUNG
+   ========================================================= */
+const ACI_SENTENCES = [
+{ la:"Cōnstat hominēs leōnem timēre.", mainTense:"Präsens", infType:"Präsens",
+  mc:"Gleichzeitigkeit", deTense:"Präsens",
+  translation:"„Es steht fest, dass die Menschen den Löwen fürchten.“"},
+{ la:"Cōnstat hominēs leōnem vīcisse.", mainTense:"Präsens", infType:"Perfekt",
+  mc:"Vorzeitigkeit", deTense:"Perfekt",
+  translation:"„Es steht fest, dass die Menschen den Löwen besiegt haben.“"},
+{ la:"Custōs vīdit fūrem fugere.", mainTense:"Vergangenheit", infType:"Präsens",
+  mc:"Gleichzeitigkeit", deTense:"Präteritum",
+  translation:"„Der Wächter sah, dass der Dieb floh.“"},
+{ la:"Custōs vīdit fūrem effūgisse.", mainTense:"Vergangenheit", infType:"Perfekt",
+  mc:"Vorzeitigkeit", deTense:"Plusquamperfekt",
+  translation:"„Der Wächter sah, dass der Dieb entkommen war.“"},
+{ la:"Nōnnūllī putant virum mortālem fuisse.", mainTense:"Präsens", infType:"Perfekt",
+  mc:"Vorzeitigkeit", deTense:"Perfekt",
+  translation:"„Einige glauben, dass der Mann sterblich war/gewesen ist.“"}
+];
+
+function buildAciItems(){
+  const items = [];
+  ACI_SENTENCES.forEach((s)=>{
+    items.push({
+      type:'mc',
+      prompt:"<div class='latsent'>"+esc(s.la)+"</div>Welches Zeitverhältnis liegt hier vor? (Hauptsatz steht im "+s.mainTense+", Infinitiv ist "+s.infType+")",
+      options:["Gleichzeitigkeit","Vorzeitigkeit"],
+      correct: s.mc==="Gleichzeitigkeit" ? 0 : 1,
+      note:"Der Infinitiv "+s.infType+" zeigt "+s.mc+" an. Im deutschen dass-Satz steht darum: "+s.deTense+"."
+    });
+    items.push({
+      type:'recall',
+      prompt:"<div class='latsent'>"+esc(s.la)+"</div>Übersetze den Satz ins Deutsche (achte auf das richtige Tempus: "+s.deTense+"):",
+      accepted:[normalize(s.translation.replace(/[„“]/g,''))],
+      hint:"Hauptsatz: "+s.mainTense+" + Inf. "+s.infType+" → dass-Satz im "+s.deTense,
+      note:"Lösung: "+s.translation
+    });
+  });
+  return items;
+}
+
+const AKK_AUSDEHNUNG = [
+{ la:"Servus trēs hōrās labōrat.",
+  accepted:["der sklave arbeitet drei stunden","der sklave arbeitet drei stunden lang"],
+  hint:"trēs hōrās = Akkusativ der zeitlichen Ausdehnung – beantwortet „Wie lange?“",
+  note:"Lösung: „Der Sklave arbeitet drei Stunden (lang).“"},
+{ la:"Magister multōs annōs puerōs docet.",
+  accepted:["der lehrer unterrichtet die jungen viele jahre","der lehrer unterrichtet die jungen viele jahre lang"],
+  hint:"multōs annōs = Akkusativ der zeitlichen Ausdehnung",
+  note:"Lösung: „Der Lehrer unterrichtet die Jungen viele Jahre (lang).“"},
+{ la:"Cratīnus paucās hōrās in thermīs est.",
+  accepted:["cratinus ist wenige stunden in den thermen","cratinus ist wenige stunden lang in den thermen"],
+  hint:"paucās hōrās = Akkusativ der zeitlichen Ausdehnung",
+  note:"Lösung: „Cratinus ist wenige Stunden (lang) in den Thermen.“"}
+];
+
+
+/* =========================================================
+   GENERIC QUESTION ENGINE
+   ========================================================= */
+let GLOBAL_ID = 0;
+
+function makeSectionState(items){
+  return {
+    items: shuffle(items),
+    idx: 0,
+    correct: 0,
+    almost: 0,
+    wrongFinal: 0,
+    total: items.length
+  };
+}
+
+/* Renders one question (recall or mc) into container.
+   onAdvance() is called when the user clicks "Weiter". */
+function renderQuestion(container, item, state, onAdvance){
+  container.innerHTML = '';
+  const qid = 'q'+(GLOBAL_ID++);
+
+  const card = document.createElement('div');
+  card.className = 'qcard';
+
+  const promptDiv = document.createElement('div');
+  promptDiv.className = 'qprompt';
+  promptDiv.innerHTML = item.prompt;
+  card.appendChild(promptDiv);
+
+  const feedback = document.createElement('div');
+  feedback.className = 'qfeedback';
+
+  const controls = document.createElement('div');
+  controls.className = 'qcontrols';
+
+  let resolved = false;
+  let hintShown = false;
+
+  function showHintBtnRow(){
+    controls.innerHTML = '';
+    const retryBtn = document.createElement('button');
+    retryBtn.className = 'btn btn-secondary';
+    retryBtn.textContent = 'Nochmal versuchen';
+    retryBtn.onclick = ()=>{
+      feedback.innerHTML='';
+      feedback.className = 'qfeedback';
+      controls.innerHTML='';
+      if(item.type==='recall'){
+        const inp = card.querySelector('input.answer-input');
+        if(inp){ inp.value=''; inp.disabled=false; inp.focus(); }
+        buildSubmitRow();
+      } else if(item.type==='mc'){
+        card.querySelectorAll('.opt-btn').forEach(b=>{ b.disabled=false; b.className='opt-btn'; });
+      }
+    };
+    const hintBtn = document.createElement('button');
+    hintBtn.className = 'btn btn-secondary';
+    hintBtn.textContent = 'Tipp';
+    hintBtn.onclick = ()=>{
+      if(item.hint && !hintShown){
+        hintShown = true;
+        const hd = document.createElement('div');
+        hd.className = 'hintbox';
+        hd.innerHTML = '💡 '+item.hint;
+        feedback.appendChild(hd);
+      }
+    };
+    const solBtn = document.createElement('button');
+    solBtn.className = 'btn btn-secondary';
+    solBtn.textContent = 'Lösung zeigen';
+    solBtn.onclick = ()=>{
+      finish('solution');
+    };
+    controls.appendChild(retryBtn);
+    if(item.hint) controls.appendChild(hintBtn);
+    controls.appendChild(solBtn);
+  }
+
+  function finish(kind){
+    // kind: 'correct' | 'almost' | 'solution'
+    resolved = true;
+    if(item.type==='recall'){
+      const inp = card.querySelector('input.answer-input');
+      if(inp) inp.disabled = true;
+    } else if(item.type==='mc'){
+      card.querySelectorAll('.opt-btn').forEach((b,i)=>{
+        b.disabled = true;
+        if(i===item.correct) b.classList.add('opt-correct');
+      });
+    }
+    feedback.innerHTML = '';
+    feedback.className = 'qfeedback';
+    if(kind==='correct'){
+      feedback.classList.add('fb-correct');
+      feedback.innerHTML = '✓ Richtig!' + (item.note? '<div class="note">'+item.note+'</div>':'');
+      state.correct++;
+    } else if(kind==='almost'){
+      feedback.classList.add('fb-almost');
+      feedback.innerHTML = '✓ Richtig — aber bitte achte auf die Schreibweise: <b>'+esc(item._matched||'')+'</b>'+(item.note? '<div class="note">'+item.note+'</div>':'');
+      state.correct++; state.almost++;
+    } else {
+      feedback.classList.add('fb-shown');
+      feedback.innerHTML = (item.note? item.note : 'Lösung: <b>'+(item.accepted? esc(item.accepted[0]):'')+'</b>');
+      state.wrongFinal++;
+    }
+    controls.innerHTML = '';
+    const nextBtn = document.createElement('button');
+    nextBtn.className = 'btn btn-primary';
+    nextBtn.textContent = 'Weiter →';
+    nextBtn.onclick = onAdvance;
+    controls.appendChild(nextBtn);
+  }
+
+  function handleWrong(){
+    feedback.className = 'qfeedback fb-wrong';
+    feedback.innerHTML = '✗ Das passt noch nicht ganz. Versuch es noch einmal, hol dir einen Tipp oder lass dir die Lösung zeigen.';
+    showHintBtnRow();
+  }
+
+  function buildSubmitRow(){
+    controls.innerHTML = '';
+    const submitBtn = document.createElement('button');
+    submitBtn.className = 'btn btn-primary';
+    submitBtn.textContent = 'Prüfen';
+    submitBtn.onclick = doCheck;
+    controls.appendChild(submitBtn);
+  }
+
+  function doCheck(){
+    if(resolved) return;
+    const inp = card.querySelector('input.answer-input');
+    const val = inp.value;
+    const res = checkAnswer(val, item.accepted);
+    if(res.status==='empty'){ return; }
+    item._matched = res.matched;
+    if(res.status==='correct'){ finish('correct'); }
+    else if(res.status==='almost'){ finish('almost'); }
+    else { handleWrong(); }
+  }
+
+  if(item.type==='recall'){
+    const inputRow = document.createElement('div');
+    inputRow.className = 'inputrow';
+    const inp = document.createElement('input');
+    inp.type='text';
+    inp.className='answer-input';
+    inp.id = qid;
+    inp.autocomplete='off';
+    inp.spellcheck=false;
+    inp.placeholder='Antwort eingeben …';
+    inp.addEventListener('keydown',(e)=>{ if(e.key==='Enter'){ e.preventDefault(); doCheck(); } });
+    inputRow.appendChild(inp);
+    card.appendChild(inputRow);
+    card.appendChild(feedback);
+    card.appendChild(controls);
+    buildSubmitRow();
+    setTimeout(()=>inp.focus(), 50);
+  } else if(item.type==='mc'){
+    const optWrap = document.createElement('div');
+    optWrap.className = 'optwrap';
+    item.options.forEach((opt,i)=>{
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.innerHTML = opt;
+      b.onclick = ()=>{
+        if(resolved) return;
+        if(i===item.correct){
+          b.classList.add('opt-correct');
+          finish('correct');
+        } else {
+          b.classList.add('opt-wrong');
+          b.disabled = true;
+          handleWrong();
+        }
+      };
+      optWrap.appendChild(b);
+    });
+    card.appendChild(optWrap);
+    card.appendChild(feedback);
+    card.appendChild(controls);
+  }
+
+  container.appendChild(card);
+}
+
+function renderProgress(container, state){
+  const bar = document.createElement('div');
+  bar.className = 'progresswrap';
+  const pct = Math.round((state.idx/state.total)*100);
+  bar.innerHTML = '<div class="progresslabel">Frage '+(Math.min(state.idx+1,state.total))+' von '+state.total+'</div>'+
+                  '<div class="progressbar"><div class="progressfill" style="width:'+pct+'%"></div></div>';
+  container.appendChild(bar);
+}
+
+function renderSummary(container, state, onRestart){
+  container.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'summarycard';
+  const pct = state.total? Math.round((state.correct/state.total)*100) : 0;
+  let msg = '';
+  if(pct===100) msg = 'Optimē! Alles richtig! 🏆';
+  else if(pct>=80) msg = 'Sehr gut gemacht! 🌟';
+  else if(pct>=60) msg = 'Gut – mit ein wenig Übung wird es noch besser. 💪';
+  else msg = 'Dranbleiben! Übung macht den Meister. 📚';
+
+  wrap.innerHTML =
+    '<h3>Auswertung</h3>'+
+    '<div class="summarystats">'+
+      '<div class="stat"><span class="statnum">'+state.correct+'</span><span class="statlabel">richtig</span></div>'+
+      '<div class="stat"><span class="statnum">'+state.almost+'</span><span class="statlabel">davon mit Tippfehler</span></div>'+
+      '<div class="stat"><span class="statnum">'+state.wrongFinal+'</span><span class="statlabel">nicht geschafft</span></div>'+
+      '<div class="stat"><span class="statnum">'+state.total+'</span><span class="statlabel">gesamt</span></div>'+
+    '</div>'+
+    '<p class="summarymsg">'+msg+'</p>';
+  const btn = document.createElement('button');
+  btn.className = 'btn btn-primary';
+  btn.textContent = 'Nochmal üben';
+  btn.onclick = onRestart;
+  wrap.appendChild(btn);
+  container.appendChild(wrap);
+}
+
+/* Drives a sequential list of items inside a wrapper that has
+   a .progress-slot and a .question-slot */
+function runSequence(rootEl, items, onAllDone){
+  const state = makeSectionState(items);
+  const progressSlot = rootEl.querySelector('.progress-slot');
+  const questionSlot = rootEl.querySelector('.question-slot');
+
+  function showCurrent(){
+    if(state.idx>=state.items.length){
+      progressSlot.innerHTML='';
+      renderSummary(questionSlot, state, ()=>runSequence(rootEl, items, onAllDone));
+      if(onAllDone) onAllDone(state);
+      return;
+    }
+    progressSlot.innerHTML='';
+    renderProgress(progressSlot, state);
+    renderQuestion(questionSlot, state.items[state.idx], state, ()=>{
+      state.idx++;
+      showCurrent();
+    });
+  }
+  showCurrent();
+}
+
+/* =========================================================
+   TABLE-FILL EXERCISE (Adjektiv-Deklination)
+   ========================================================= */
+function renderAdjTable(container, tableDef){
+  container.innerHTML='';
+  const wrap = document.createElement('div');
+  wrap.className = 'tablecard';
+  const h = document.createElement('h4');
+  h.innerHTML = tableDef.title;
+  wrap.appendChild(h);
+
+  const table = document.createElement('table');
+  table.className = 'decltable';
+  const thead = document.createElement('thead');
+  let headRow = '<tr><th></th>';
+  tableDef.cols.forEach(c=> headRow += '<th>'+c+'</th>');
+  headRow += '</tr>';
+  thead.innerHTML = headRow;
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+  const inputs = [];
+  tableDef.rows.forEach((row, rIdx)=>{
+    const tr = document.createElement('tr');
+    let rowHtml = '<th>'+row.label+'</th>';
+    tr.innerHTML = rowHtml;
+    row.cells.forEach((cell, cIdx)=>{
+      const td = document.createElement('td');
+      const inp = document.createElement('input');
+      inp.type='text';
+      inp.className='table-input';
+      inp.autocomplete='off';
+      inp.spellcheck=false;
+      inp.dataset.r = rIdx;
+      inp.dataset.c = cIdx;
+      td.appendChild(inp);
+      tr.appendChild(td);
+      inputs.push({inp, accepted:cell.a});
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrap.appendChild(table);
+
+  const feedback = document.createElement('div');
+  feedback.className = 'qfeedback';
+  wrap.appendChild(feedback);
+
+  const controls = document.createElement('div');
+  controls.className = 'qcontrols';
+  const checkBtn = document.createElement('button');
+  checkBtn.className = 'btn btn-primary';
+  checkBtn.textContent = 'Prüfen';
+  const solBtn = document.createElement('button');
+  solBtn.className = 'btn btn-secondary';
+  solBtn.textContent = 'Lösung anzeigen';
+
+  let attempted = false;
+
+  checkBtn.onclick = ()=>{
+    attempted = true;
+    let numCorrect=0, numAlmost=0;
+    inputs.forEach(({inp,accepted})=>{
+      const res = checkAnswer(inp.value, accepted);
+      inp.classList.remove('cell-correct','cell-almost','cell-wrong');
+      if(res.status==='correct'){ inp.classList.add('cell-correct'); numCorrect++; }
+      else if(res.status==='almost'){ inp.classList.add('cell-almost'); numCorrect++; numAlmost++; }
+      else { inp.classList.add('cell-wrong'); }
+    });
+    feedback.className = 'qfeedback fb-info';
+    feedback.innerHTML = numCorrect+' von '+inputs.length+' richtig'+(numAlmost? ' (davon '+numAlmost+' mit kleinem Schreibfehler)':'')+
+      '. '+(numCorrect<inputs.length? 'Verbessere die rot markierten Felder und prüfe noch einmal, oder lass dir die Lösung zeigen.':'Klasse, alles richtig! 🎉');
+  };
+
+  solBtn.onclick = ()=>{
+    inputs.forEach(({inp,accepted})=>{
+      if(!inp.classList.contains('cell-correct') && !inp.classList.contains('cell-almost')){
+        inp.value = accepted[accepted.length-1];
+        inp.classList.remove('cell-wrong');
+        inp.classList.add('cell-shown');
+      }
+    });
+    feedback.className = 'qfeedback fb-shown';
+    feedback.innerHTML = 'Die fehlenden Formen wurden ergänzt (gelb markiert).';
+  };
+
+  controls.appendChild(checkBtn);
+  controls.appendChild(solBtn);
+  wrap.appendChild(controls);
+  container.appendChild(wrap);
+}
+
+/* =========================================================
+   FLASHCARDS CONTROLLER
+   ========================================================= */
+const FlashState = {
+  direction: 'la-de', // 'la-de' or 'de-la'
+  lekt: 'all',
+  deck: [],
+  idx: 0,
+  correct: 0,
+  almost: 0,
+  wrongFinal: 0
+};
+
+function buildFlashDeck(){
+  let pool = VOCAB.filter(v=> FlashState.lekt==='all' || v.lekt===Number(FlashState.lekt));
+  return shuffle(pool);
+}
+
+function flashItemFromCard(card){
+  if(FlashState.direction==='la-de'){
+    return {
+      type:'recall',
+      prompt:"<div class='flash-front'>"+esc(card.la)+"</div><div class='flash-instr'>Was bedeutet das auf Deutsch?</div>",
+      accepted: card.deAcc,
+      hint: 'Lektion '+card.lekt+' — die deutsche Bedeutung beginnt mit „'+card.de.trim()[0]+'…“',
+      note: 'Vollständig: <b>'+esc(card.la)+'</b> = '+esc(card.de)
+    };
+  } else {
+    return {
+      type:'recall',
+      prompt:"<div class='flash-front'>"+esc(card.de)+"</div><div class='flash-instr'>Wie heißt das auf Latein?</div>",
+      accepted: card.laAcc,
+      hint: 'Lektion '+card.lekt+' — das lateinische Wort beginnt mit „'+card.laAcc[0][0]+'…“',
+      note: 'Vollständig: <b>'+esc(card.la)+'</b> = '+esc(card.de)
+    };
+  }
+}
+
+function renderFlashSection(){
+  const root = document.getElementById('sec-flash');
+  const progressSlot = root.querySelector('.progress-slot');
+  const questionSlot = root.querySelector('.question-slot');
+
+  function showCurrent(){
+    if(FlashState.idx >= FlashState.deck.length){
+      progressSlot.innerHTML='';
+      const state = {correct:FlashState.correct, almost:FlashState.almost, wrongFinal:FlashState.wrongFinal, total:FlashState.deck.length};
+      renderSummary(questionSlot, state, ()=>{ startFlashRound(); });
+      return;
+    }
+    const state = {idx:FlashState.idx, total:FlashState.deck.length};
+    progressSlot.innerHTML='';
+    renderProgress(progressSlot, state);
+    const card = FlashState.deck[FlashState.idx];
+    const item = flashItemFromCard(card);
+    const fauxState = {correct:0, almost:0, wrongFinal:0};
+    renderQuestion(questionSlot, item, fauxState, ()=>{
+      FlashState.correct += fauxState.correct;
+      FlashState.almost += fauxState.almost;
+      FlashState.wrongFinal += fauxState.wrongFinal;
+      FlashState.idx++;
+      showCurrent();
+    });
+  }
+  showCurrent();
+}
+
+function startFlashRound(){
+  FlashState.deck = buildFlashDeck();
+  FlashState.idx = 0;
+  FlashState.correct = 0;
+  FlashState.almost = 0;
+  FlashState.wrongFinal = 0;
+  renderFlashSection();
+}
+
+/* =========================================================
+   TAB NAVIGATION
+   ========================================================= */
+function showTab(name){
+  document.querySelectorAll('.tabpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+name).classList.add('active');
+  document.getElementById('tabbtn-'+name).classList.add('active');
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+function initApp(){
+  // Tabs
+  document.querySelectorAll('.tabbtn').forEach(b=>{
+    b.addEventListener('click', ()=> showTab(b.dataset.tab));
+  });
+
+  // Flashcards controls
+  document.getElementById('flash-direction').addEventListener('change', (e)=>{
+    FlashState.direction = e.target.value;
+    startFlashRound();
+  });
+  document.getElementById('flash-lekt').addEventListener('change', (e)=>{
+    FlashState.lekt = e.target.value;
+    startFlashRound();
+  });
+  startFlashRound();
+
+  // Adjektiv-Endungen: sentence items + restart button
+  const adjItems = ADJ_SENTENCES.map(s=>({
+    type:'recall', prompt:s.prompt, accepted:s.accepted, hint:s.hint, note:s.note
+  }));
+  function startAdjRound(){
+    runSequence(document.getElementById('adj-sentences'), adjItems);
+  }
+  startAdjRound();
+  document.getElementById('adj-restart').addEventListener('click', startAdjRound);
+
+  // Adjektiv-Tabellen
+  const tablesWrap = document.getElementById('adj-tables');
+  ADJ_TABLES.forEach(t=>{
+    const div = document.createElement('div');
+    div.className='table-slot';
+    tablesWrap.appendChild(div);
+    renderAdjTable(div, t);
+  });
+
+  // Infinitiv Perfekt MC
+  function startMcRound(){
+    const items = INFPERF_MC.map(q=>({
+      type:'mc',
+      prompt:"Wie lautet der <b>Infinitiv Perfekt</b> von <i>"+esc(q.verb)+"</i>?",
+      options:q.options,
+      correct:q.correct,
+      note:q.note
+    }));
+    runSequence(document.getElementById('infperf-mc'), items);
+  }
+  startMcRound();
+  document.getElementById('infperf-mc-restart').addEventListener('click', startMcRound);
+
+  // Infinitiv Perfekt Übersetzen
+  function startTransRound(){
+    const laDe = INFPERF_LA_DE.map(s=>({
+      type:'recall',
+      prompt:"<div class='latsent'>"+esc(s.la)+"</div>Übersetze ins Deutsche:",
+      accepted:s.accepted, hint:s.hint, note:s.note
+    }));
+    const deLa = INFPERF_DE_LA.map(s=>({
+      type:'recall',
+      prompt:"<div class='desent'>"+esc(s.de)+"</div>Ergänze nur den <b>Infinitiv Perfekt</b>:<div class='latsent'>"+s.prompt+"</div>",
+      accepted:s.accepted, hint:s.hint, note:s.note
+    }));
+    const items = shuffle(laDe.concat(deLa));
+    runSequence(document.getElementById('infperf-trans'), items);
+  }
+  startTransRound();
+  document.getElementById('infperf-trans-restart').addEventListener('click', startTransRound);
+
+  // AcI & Zeitverhältnis + Akkusativ der zeitlichen Ausdehnung
+  function startAciRound(){
+    const aciItems = buildAciItems();
+    const akkItems = AKK_AUSDEHNUNG.map(s=>({
+      type:'recall',
+      prompt:"<div class='latsent'>"+esc(s.la)+"</div>Übersetze ins Deutsche:",
+      accepted:s.accepted, hint:s.hint, note:s.note
+    }));
+    const conceptItem = {
+      type:'mc',
+      prompt:"Welcher Kasus beantwortet im Lateinischen die Frage <b>„Wie lange?“</b> (zeitliche Ausdehnung)?",
+      options:["Akkusativ","Genitiv","Dativ","Ablativ"],
+      correct:0,
+      note:"Der Akkusativ der zeitlichen Ausdehnung beschreibt eine Zeitdauer und antwortet auf „Wie lange?“."
+    };
+    const items = aciItems.concat(akkItems).concat([conceptItem]);
+    runSequence(document.getElementById('aci-section'), items);
+  }
+  startAciRound();
+  document.getElementById('aci-restart').addEventListener('click', startAciRound);
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+
+</script>
+</body>
+</html>
